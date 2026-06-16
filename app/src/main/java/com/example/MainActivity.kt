@@ -1,5 +1,7 @@
 package com.example
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -285,11 +287,198 @@ fun OnboardingAndPaywallScreen(viewModel: RealEstateViewModel) {
                     }
 
                     Text(
-                        text = "Access to Elite Luxury Estates, Global Sovereign Listings, and AI-Powered Assistant requires a node activation seat.",
+                        text = "Access to Elite Luxury Estates, Global Sovereign Listings, and your Sovereign AI-Powered Agent requires an active licensing seat.",
                         color = TextPrimary,
                         fontSize = 13.sp,
                         lineHeight = 18.sp
                     )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // HIGH-VALUE INSTITUTIONAL ACQUISITION CARD
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = Obsidian),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Brush.horizontalGradient(listOf(DarkGold, GoldAccent))),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            horizontalAlignment = Alignment.Start
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(bottom = 6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Star,
+                                    contentDescription = "Offer Symbol",
+                                    tint = GoldAccent,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "SOVEREIGN MERGER & ACQUISITION",
+                                    color = GoldAccent,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Black,
+                                    letterSpacing = 1.sp
+                                )
+                            }
+
+                            Text(
+                                text = "Acquire the full premium sovereign build, custom asset licenses, multi-modal local-first system layers, and integrated AI capabilities. Absolute IP transfer protocol.",
+                                color = TextPrimary,
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp
+                            )
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column {
+                                    Text(
+                                        text = "FULL BUYOUT VALUE",
+                                        color = TextMuted,
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                    Text(
+                                        text = "$1,000,000 USD",
+                                        color = GoldAccent,
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                }
+                                
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(GoldAccent.copy(alpha = 0.15f))
+                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                ) {
+                                    Text(
+                                        text = "ACQUISITION READY",
+                                        color = GoldAccent,
+                                        fontSize = 8.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                // Instagram CTA
+                                Button(
+                                    onClick = {
+                                        try {
+                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.instagram.com/artclassinvest/"))
+                                            context.startActivity(intent)
+                                        } catch (e: Exception) {
+                                            Toast.makeText(context, "Opening Instagram Link failed. Check internet.", Toast.LENGTH_SHORT).show()
+                                        }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = PremiumRed, contentColor = Color.White),
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier.weight(1f).height(38.dp),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) {
+                                    Text(
+                                        text = "INSTAGRAM",
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 10.sp,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                }
+
+                                // Email CTA
+                                Button(
+                                    onClick = {
+                                        try {
+                                            val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                                                data = Uri.parse("mailto:artclassstudio11@gmail.com")
+                                                putExtra(Intent.EXTRA_SUBJECT, "Aura Real Estate Platform Acquisition Proposal")
+                                                putExtra(Intent.EXTRA_TEXT, "Hello,\n\nWe are interested in acquiring the Aura Real Estate platform, source code repository, and AI technologies for the requested $1,000,000 USD valuation.\n\nPlease provide more details.")
+                                            }
+                                            context.startActivity(emailIntent)
+                                        } catch (e: Exception) {
+                                            try {
+                                                // web fallback
+                                                val webMailIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://mail.google.com/mail/?view=cm&fs=1&to=artclassstudio11@gmail.com&su=Aura%20Acquisition%20Inquiry"))
+                                                context.startActivity(webMailIntent)
+                                            } catch (ex: Exception) {
+                                                Toast.makeText(context, "Direct Email Client not setup. Contact: artclassstudio11@gmail.com", Toast.LENGTH_LONG).show()
+                                            }
+                                        }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = GoldAccent, contentColor = PureBlack),
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier.weight(1f).height(38.dp),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) {
+                                    Text(
+                                        text = "OFFICIAL EMAIL",
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 10.sp,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // PREMIUM PRIVATE REPO BADGE
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(GoldAccent.copy(alpha = 0.08f))
+                            .border(1.dp, GoldAccent.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                            .padding(10.dp)
+                    ) {
+                        Column {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(bottom = 4.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(GoldAccent)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "PAID PRIVATE REPOSITORY CODES",
+                                    color = GoldAccent,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 1.sp
+                                )
+                            }
+                            Text(
+                                text = "Licensing options grant immediate, exclusive access to our private GitHub repository. Perfect for builders and enterprise clients mapping out bespoke custom code overrides & secure local compilations.",
+                                color = SoftGold,
+                                fontSize = 11.sp,
+                                lineHeight = 15.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
 
                     Spacer(modifier = Modifier.height(16.dp))
 
